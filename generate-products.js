@@ -33,7 +33,9 @@ function relatedFor(p) {
 function relCard(r) {
   return `
         <a class="rel-card" href="${r.id}.html">
-          <div class="rel-visual" style="--gradient:${r.gradient};"></div>
+          <div class="rel-visual" style="--gradient:${r.gradient}; position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/${r.id}.png" alt="${esc(r.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
             <h3 class="rel-name">${esc(r.name)}</h3>
             <span class="rel-price">${inr(r.price)} <span style="color:var(--ink-2);font-weight:500;">/ ${esc(r.unit)}</span></span>
@@ -42,7 +44,7 @@ function relCard(r) {
 }
 
 function productSchema(p) {
-  return JSON.stringify({
+  const productJSON = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: p.name,
@@ -56,7 +58,40 @@ function productSchema(p) {
       availability: "https://schema.org/InStock",
       areaServed: "IN",
     },
-  });
+  };
+
+  const faqJSON = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `What does ${p.name} taste like?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Our ${p.origin} ${p.name} has a Brix sweetness of ${p.brix}. Tasting notes include: ${p.tasting.join(", ")}.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `How to eat ${p.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": p.howToEat
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `How to store ${p.name}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": p.storage
+        }
+      }
+    ]
+  };
+
+  return `[${JSON.stringify(productJSON)}, ${JSON.stringify(faqJSON)}]`;
 }
 
 function page(p) {
@@ -125,9 +160,26 @@ function page(p) {
         </nav>
 
         <div class="p-wrap">
-          <!-- visual -->
-          <div class="p-visual" style="--gradient:${p.gradient};">
-            <span class="p-tag">${esc(p.tag)}</span>
+          <!-- visual gallery -->
+          <div class="p-gallery">
+            <div class="p-hero" style="--gradient:${p.gradient};">
+              <img id="hero-img" src="../images/products/${p.id}.png" alt="${esc(p.name)}" loading="lazy" />
+              <span class="p-tag">${esc(p.tag)}</span>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb active" type="button" data-src="../images/products/${p.id}.png">
+                <img src="../images/products/${p.id}.png" alt="${esc(p.name)}" loading="lazy" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/${p.id}_2.png">
+                <img src="../images/products/${p.id}_2.png" alt="${esc(p.name)} — sliced" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/${p.id}_3.png">
+                <img src="../images/products/${p.id}_3.png" alt="${esc(p.name)} — texture" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/${p.id}_4.png">
+                <img src="../images/products/${p.id}_4.png" alt="${esc(p.name)} — lifestyle" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+            </div>
           </div>
 
           <!-- info -->
@@ -155,6 +207,21 @@ function page(p) {
               Or order this on WhatsApp
             </a>
 
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>100% Freshness Guarantee</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Secure Checkout via WhatsApp</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Cold-chain Protected Delivery</span>
+              </div>
+            </div>
+
             <!-- spec table -->
             <div class="specs">
               <div class="row"><span class="k">Origin</span><span>${esc(p.origin)}</span></div>
@@ -171,19 +238,23 @@ function page(p) {
         <!-- detail prose -->
         <div class="p-detail">
           <div class="detail-block">
-            <h2>About this fruit</h2>
+            <h2>What is a ${esc(p.name)}?</h2>
             <p>${esc(p.desc)}</p>
           </div>
           <div class="detail-block">
-            <h2>How to eat it</h2>
+            <h2>What does it taste like?</h2>
+            <p>Sourced from ${esc(p.origin)} at a peak sweetness of ${esc(p.brix)}, this fruit features notes of ${esc(p.tasting.join(", "))}.</p>
+          </div>
+          <div class="detail-block">
+            <h2>How to eat ${esc(p.name)}?</h2>
             <p>${esc(p.howToEat)}</p>
           </div>
           <div class="detail-block">
-            <h2>Storage &amp; ripening</h2>
+            <h2>How to store &amp; ripen?</h2>
             <p>${esc(p.storage)}</p>
           </div>
           <div class="detail-block">
-            <h2>The House note</h2>
+            <h2>Why buy from House of Fruits?</h2>
             <p>${esc(p.story)}</p>
           </div>
         </div>
@@ -229,10 +300,39 @@ function page(p) {
       </div>
     </aside>
 
+    <!-- STICKY ADD TO CART BAR -->
+    <div class="sticky-bar" id="sticky-bar">
+      <div class="sticky-info">
+        <span class="sticky-name">${esc(p.name)}</span>
+        <span class="sticky-price">${inr(p.price)} / ${esc(p.unit)}</span>
+      </div>
+      <button class="btn btn-dark" id="sticky-add-btn" type="button" data-id="${p.id}">Add to Cart</button>
+    </div>
+
     <!-- SHARED MODULES -->
     <script src="../catalog.js"></script>
     <script src="../store.js"></script>
     <script>
+      // Gallery thumbnail switcher
+      (function () {
+        var hero = document.getElementById("hero-img");
+        var thumbs = document.querySelectorAll(".p-thumb");
+        thumbs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var src = btn.getAttribute("data-src");
+            if (src && hero) {
+              hero.style.opacity = "0";
+              setTimeout(function () {
+                hero.src = src;
+                hero.style.opacity = "1";
+              }, 180);
+              thumbs.forEach(function (t) { t.classList.remove("active"); });
+              btn.classList.add("active");
+            }
+          });
+        });
+      })();
+
       // quantity stepper + add-to-cart for this product
       (function () {
         var qty = 1;
@@ -243,10 +343,12 @@ function page(p) {
         document.getElementById("q-dec").addEventListener("click", function () {
           if (qty > 1) { qty--; n.textContent = qty; }
         });
-        var addBtn = document.getElementById("add-btn");
-        addBtn.addEventListener("click", function () {
-          window.HOF_CART.add(addBtn.dataset.id, qty);
+
+        function addToCartFn() {
+          window.HOF_CART.add(document.getElementById("add-btn").dataset.id, qty);
           window.HOF_CART.open();
+          
+          var addBtn = document.getElementById("add-btn");
           var orig = addBtn.textContent;
           addBtn.textContent = "✓ Added";
           addBtn.classList.add("added");
@@ -254,7 +356,23 @@ function page(p) {
             addBtn.textContent = orig;
             addBtn.classList.remove("added");
           }, 1600);
-        });
+        }
+
+        var addBtn = document.getElementById("add-btn");
+        if (addBtn) addBtn.addEventListener("click", addToCartFn);
+        
+        var stickyBtn = document.getElementById("sticky-add-btn");
+        if (stickyBtn) stickyBtn.addEventListener("click", addToCartFn);
+
+        // Observer for sticky bar
+        var observer = new IntersectionObserver(function(entries) {
+          if (entries[0].isIntersecting) {
+            document.getElementById("sticky-bar").classList.remove("visible");
+          } else {
+            document.getElementById("sticky-bar").classList.add("visible");
+          }
+        }, { threshold: 0 });
+        observer.observe(addBtn);
       })();
     </script>
   </body>

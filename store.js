@@ -119,6 +119,21 @@
     var cartBody = $("#cart-body");
     var cartFoot = $("#cart-foot");
     if (!cartBody) return;
+    
+    var currentSubtotal = subtotal();
+    var threshold = 2000;
+    var difference = threshold - currentSubtotal;
+    var percentage = Math.min(100, (currentSubtotal / threshold) * 100);
+    var shippingMsgHtml = "";
+    
+    if (currentSubtotal > 0) {
+      if (difference > 0) {
+        shippingMsgHtml = '<div style="margin-bottom: 16px; background: rgba(0,0,0,0.02); padding: 12px; border-radius: 4px;"><div style="font-size: 13px; font-weight: 600; text-align: center; margin-bottom: 8px;">Add ' + inr(difference) + ' more to unlock <span style="color:var(--jungle);">Free Delivery</span>! 🚚</div><div style="height: 4px; background: var(--border); border-radius: 999px; overflow: hidden;"><div style="height: 100%; background: var(--jungle); width: ' + percentage + '%; transition: width 0.3s var(--ease);"></div></div></div>';
+      } else {
+        shippingMsgHtml = '<div style="margin-bottom: 16px; background: rgba(37,211,102,0.1); color: var(--jungle); padding: 12px; border-radius: 4px; font-size: 13px; font-weight: 600; text-align: center;">You have unlocked Free Delivery! 🎉</div>';
+      }
+    }
+
     if (cart.length === 0) {
       cartBody.innerHTML =
         '<div class="cart-empty"><div class="ico">✦</div>' +
@@ -128,13 +143,15 @@
       return;
     }
     if (cartFoot) cartFoot.hidden = false;
-    cartBody.innerHTML = cart
+    cartBody.innerHTML = shippingMsgHtml + cart
       .map(function (c) {
         return (
           '<div class="cart-item">' +
           '<div class="thumb" style="--gradient:' +
           c.gradient +
-          ';"></div>' +
+          ';">' +
+          '<img src="images/products/' + c.id + '.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'" />' +
+          '</div>' +
           "<div>" +
           '<p class="ci-name">' +
           c.name +

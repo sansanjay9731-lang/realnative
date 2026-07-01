@@ -114,18 +114,19 @@
       /* ───────────────────────── NAV ───────────────────────── */
       .nav {
         position: fixed;
-        inset: 0 0 auto 0;
+        inset: 38px 0 auto 0;
         z-index: 100;
         height: var(--nav-h);
         display: flex;
         align-items: center;
-        transition: background 0.35s var(--ease),
+        transition: inset 0.35s var(--ease), background 0.35s var(--ease),
           backdrop-filter 0.35s var(--ease), border-color 0.35s var(--ease),
           color 0.35s var(--ease);
         color: #fafaf8;
         border-bottom: 1px solid transparent;
       }
       .nav.scrolled {
+        inset: 0 0 auto 0;
         background: rgba(250, 250, 248, 0.85);
         backdrop-filter: saturate(160%) blur(12px);
         -webkit-backdrop-filter: saturate(160%) blur(12px);
@@ -1387,6 +1388,11 @@
     </style>
   </head>
   <body>
+    <!-- ───────────────────────── ANNOUNCEMENT BAR ───────────────────────── -->
+    <div style="background: var(--jungle); color: #fff; text-align: center; padding: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; position: relative; z-index: 101;">
+      Free Cold-Chain Delivery in Bangalore on Orders over ₹999 🚚
+    </div>
+
     <!-- ───────────────────────── NAV ───────────────────────── -->
     <nav class="nav" id="nav" aria-label="Primary">
       <div class="container">
@@ -1479,12 +1485,21 @@
         >
         <h1>The World's Finest<br />Fruit, At Your Door</h1>
         <p class="lead">
-          Rare imported exotics and India's best regional harvests &mdash;
-          air-flown, cold-chain protected, delivered fresh to every pincode.
+          Rare imported exotics and premium Indian harvests &mdash;
+          100% farm-direct, carbide-free, and cold-chain protected to every pincode.
         </p>
         <div class="cta-row">
           <a href="#collection" class="btn btn-gold">Shop the Collection</a>
           <a href="#story" class="btn btn-ghost-light">Our Sourcing Story</a>
+        </div>
+        <div style="margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: rgba(250,250,248,0.8);">
+          <div style="display: flex;">
+            <img src="https://i.pravatar.cc/100?img=1" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--dark);margin-right:-10px;">
+            <img src="https://i.pravatar.cc/100?img=2" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--dark);margin-right:-10px;">
+            <img src="https://i.pravatar.cc/100?img=3" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--dark);margin-right:-10px;">
+            <img src="https://i.pravatar.cc/100?img=4" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--dark);">
+          </div>
+          <span>Trusted by 10,000+ fruit lovers across India</span>
         </div>
       </div>
       <div class="scroll-dot" aria-hidden="true"></div>
@@ -1500,14 +1515,14 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">The Collection</span>
-          <h2>The Collection</h2>
-          <p>Imported exotics and premium Indian harvests &mdash; from a dozen countries to your kitchen.</p>
+          <h2>Best Sellers &amp; In Season Now</h2>
+          <p>Imported exotics and premium Indian harvests &mdash; from a dozen countries to your kitchen. Shop what's peak-ripe today.</p>
         </div>
         <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Filter fruits by category">
           <button class="cat-tab is-active" data-cat="all" role="tab" type="button">All</button>
           <button class="cat-tab" data-cat="exotic" role="tab" type="button">Imported Exotics</button>
-          <button class="cat-tab" data-cat="berries" role="tab" type="button">Berries &amp; Stone</button>
           <button class="cat-tab" data-cat="indian" role="tab" type="button">Premium Indian</button>
+          <button class="cat-tab" data-cat="berries" role="tab" type="button">Berries &amp; Stone Fruits</button>
         </div>
         <div class="grid" id="products"></div>
       </div>
@@ -1518,28 +1533,24 @@
       <div class="container">
         <div class="trust">
           <div class="trust-item">
+            <div class="icon">★</div>
+            <p class="stat">4.9/5</p>
+            <p class="lbl">Rated by 10,000+ premium fruit lovers across India</p>
+          </div>
+          <div class="trust-item">
+            <div class="icon">❄</div>
+            <p class="stat">Cold-Chain</p>
+            <p class="lbl">Temperature-controlled from farm to your doorstep</p>
+          </div>
+          <div class="trust-item">
             <div class="icon">❦</div>
-            <p class="stat">200 Years</p>
-            <p class="lbl">
-              Age of the oldest mangosteen trees in our sourcing network
-            </p>
+            <p class="stat">Farm-Direct</p>
+            <p class="lbl">No middlemen. Ethically sourced from global & local farms</p>
           </div>
           <div class="trust-item">
-            <div class="icon">✈</div>
-            <p class="stat">48 Hours</p>
-            <p class="lbl">From harvest to dispatch — air-flown, never warehoused</p>
-          </div>
-          <div class="trust-item">
-            <div class="icon">⊛</div>
-            <p class="stat">12+ Countries</p>
-            <p class="lbl">
-              Global sourcing network plus premium harvests from across India
-            </p>
-          </div>
-          <div class="trust-item">
-            <div class="icon">∞</div>
-            <p class="stat">₹0 Compromise</p>
-            <p class="lbl">On ripeness, on Brix, on the moment a fruit peaks</p>
+            <div class="icon">✔</div>
+            <p class="stat">FSSAI Certified</p>
+            <p class="lbl">100% Carbide-free and chemically safe ripening</p>
           </div>
         </div>
       </div>
@@ -1639,6 +1650,43 @@
       </div>
     </section>
 
+    <!-- ───────────────────────── FRUIT KNOWLEDGE (BLOG) ───────────────────────── -->
+    <section id="blog" style="background: #fff">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Knowledge Center</span>
+          <h2>The Fruit Encyclopedia</h2>
+          <p>Expert guides, comparisons, and answers about exotic fruits.</p>
+        </div>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <div class="card" style="padding: 28px; justify-content: space-between;">
+            <div>
+              <span class="eyebrow" style="color:var(--jungle)">Guide</span>
+              <h3 style="font-family:var(--serif); margin:12px 0 16px; font-weight: 500; font-size: 24px; line-height: 1.2;"><a href="blogs/what-is-mangosteen.html">What is a Mangosteen? The Queen of Fruits Explained</a></h3>
+              <p style="color:var(--ink-2); font-size:15px;">Everything you need to know about the flavor, health benefits, and how to eat the elusive mangosteen.</p>
+            </div>
+            <a href="blogs/what-is-mangosteen.html" style="margin-top: 16px; color: var(--gold); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Read Article →</a>
+          </div>
+          <div class="card" style="padding: 28px; justify-content: space-between;">
+            <div>
+              <span class="eyebrow" style="color:var(--jungle)">Comparison</span>
+              <h3 style="font-family:var(--serif); margin:12px 0 16px; font-weight: 500; font-size: 24px; line-height: 1.2;"><a href="blogs/durian-vs-jackfruit.html">Durian vs. Jackfruit: Taste, Smell & Nutrition</a></h3>
+              <p style="color:var(--ink-2); font-size:15px;">They look similar on the outside, but they couldn't be more different. Here is the ultimate breakdown.</p>
+            </div>
+            <a href="blogs/durian-vs-jackfruit.html" style="margin-top: 16px; color: var(--gold); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Read Article →</a>
+          </div>
+          <div class="card" style="padding: 28px; justify-content: space-between;">
+            <div>
+              <span class="eyebrow" style="color:var(--jungle)">How-To</span>
+              <h3 style="font-family:var(--serif); margin:12px 0 16px; font-weight: 500; font-size: 24px; line-height: 1.2;"><a href="blogs/how-to-store-hass-avocados.html">How to Store & Ripen Hass Avocados at Home</a></h3>
+              <p style="color:var(--ink-2); font-size:15px;">Stop throwing away bad avocados. Follow this step-by-step guide to perfect ripening every time.</p>
+            </div>
+            <a href="blogs/how-to-store-hass-avocados.html" style="margin-top: 16px; color: var(--gold); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Read Article →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────────────────── TESTIMONIALS ───────────────────────── -->
     <section style="background: #f3f1ec">
       <div class="container">
@@ -1655,8 +1703,11 @@
               if we&rsquo;d flown to Thailand. Honestly, the cold chain you
               all run is unreal.&rdquo;
             </p>
-            <div class="who">
-              <strong>Aishwarya R.</strong> · Indiranagar, Bangalore
+            <div class="who" style="display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:10px;">
+              <img src="https://i.pravatar.cc/100?img=5" alt="Aishwarya" style="width:40px; height:40px; border-radius:50%;">
+              <div>
+                <strong>Aishwarya R.</strong><br>Indiranagar, Bangalore
+              </div>
             </div>
           </div>
           <div class="quote">
@@ -1666,8 +1717,11 @@
               Hyderabad &mdash; arrived cold and firm, not a single squashed
               berry. The pan-India cold chain actually works.&rdquo;
             </p>
-            <div class="who">
-              <strong>Karthik M.</strong> · Jubilee Hills, Hyderabad
+            <div class="who" style="display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:10px;">
+              <img src="https://i.pravatar.cc/100?img=11" alt="Karthik" style="width:40px; height:40px; border-radius:50%;">
+              <div>
+                <strong>Karthik M.</strong><br>Jubilee Hills, Hyderabad
+              </div>
             </div>
           </div>
           <div class="quote">
@@ -1677,11 +1731,29 @@
               Thai longans, the next Ratnagiri Alphonsos. We&rsquo;re
               subscribers for life.&rdquo;
             </p>
-            <div class="who">
-              <strong>Neha &amp; Rohan S.</strong> · Salt Lake, Kolkata
+            <div class="who" style="display:flex; align-items:center; gap:12px; margin-top:auto; padding-top:10px;">
+              <img src="https://i.pravatar.cc/100?img=42" alt="Neha" style="width:40px; height:40px; border-radius:50%;">
+              <div>
+                <strong>Neha &amp; Rohan S.</strong><br>Salt Lake, Kolkata
+              </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── NEWSLETTER / WHATSAPP ───────────────────────── -->
+    <section style="background: var(--dark); color: #fafaf8; text-align: center; border-bottom: 1px solid rgba(250,250,248,0.1);">
+      <div class="container" style="max-width: 640px;">
+        <span class="eyebrow" style="color:var(--gold);">Join the House</span>
+        <h2 style="font-family:var(--serif); font-style:italic; font-weight:300; font-size:clamp(32px, 5vw, 48px); margin: 16px 0 24px;">The Harvest Waitlist</h2>
+        <p style="font-size: 16px; color: rgba(250,250,248,0.7); margin-bottom: 32px;">
+          Rare imports like Japanese Fuji and fresh Monthong Durian sell out in hours. Drop your WhatsApp number to get first access when the cargo lands.
+        </p>
+        <form style="display: flex; gap: 8px; justify-content: center; max-width: 480px; margin: 0 auto;" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="tel" placeholder="Your WhatsApp Number" required style="flex:1; padding: 14px 20px; font:inherit; font-size:15px; border:none; border-radius:2px;" />
+          <button type="submit" class="btn btn-gold" style="min-height: 48px;">Get Access</button>
+        </form>
       </div>
     </section>
 
@@ -1899,6 +1971,7 @@
             (p) => `
           <article class="card" data-cat="${p.cat}">
             <a class="card-visual" href="product/${p.id}.html" style="--gradient: ${p.gradient};" aria-label="${p.name}">
+              <img class="card-photo" src="images/products/${p.id}.png" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />
               <span class="card-tag">${p.tag}</span>
             </a>
             <div class="card-body">
@@ -1948,12 +2021,13 @@
 
       // ─── origin cards render ───────────────────────────────────
       const oGrid = $("#origins-grid");
-      ORIGINS.forEach((o) => {
+      ORIGINS.forEach((o, idx) => {
         const a = document.createElement("a");
         a.href = "#collection";
         a.className = "origin";
         a.style.setProperty("--gradient", o.gradient);
         a.innerHTML = `
+          <img class="origin-photo" src="images/origins/origin_${idx + 1}.png" alt="${o.country}" loading="lazy" onerror="this.style.display='none'" />
           <h3 class="country">${o.country}</h3>
           <p class="fruits">${o.fruits}</p>
           <span class="link">Explore →</span>

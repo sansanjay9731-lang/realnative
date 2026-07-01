@@ -17,7 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../product.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Product","name":"Mangosteen","description":"Often called the Queen of Fruits, mangosteen hides translucent, citrus-sweet segments inside a deep-purple shell. We air-fly ours from peak-season orchards in Thailand and Kerala so the rind is still supple and the flesh tastes the way it does at the source.","category":"Imported Exotics","brand":{"@type":"Brand","name":"House of Fruits"},"offers":{"@type":"Offer","priceCurrency":"INR","price":499,"availability":"https://schema.org/InStock","areaServed":"IN"}}</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org/","@type":"Product","name":"Mangosteen","description":"Often called the Queen of Fruits, mangosteen hides translucent, citrus-sweet segments inside a deep-purple shell. We air-fly ours from peak-season orchards in Thailand and Kerala so the rind is still supple and the flesh tastes the way it does at the source.","category":"Imported Exotics","brand":{"@type":"Brand","name":"House of Fruits"},"offers":{"@type":"Offer","priceCurrency":"INR","price":499,"availability":"https://schema.org/InStock","areaServed":"IN"}}, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Mangosteen taste like?","acceptedAnswer":{"@type":"Answer","text":"Our Thailand & Kerala Mangosteen has a Brix sweetness of 18–20° Brix. Tasting notes include: Floral, Lychee-like, Citrus finish, Low acidity."}},{"@type":"Question","name":"How to eat Mangosteen?","acceptedAnswer":{"@type":"Answer","text":"Press the rind gently until it cracks, twist open, and lift out the white segments. Watch for the larger seed in the biggest segment."}},{"@type":"Question","name":"How to store Mangosteen?","acceptedAnswer":{"@type":"Answer","text":"Keep at room temperature for 3–4 days, or refrigerate up to a week. Don't freeze — it dulls the flavour."}}]}]</script>
   </head>
   <body>
     <!-- NAV -->
@@ -57,9 +57,26 @@
         </nav>
 
         <div class="p-wrap">
-          <!-- visual -->
-          <div class="p-visual" style="--gradient:radial-gradient(circle at 35% 30%, #6e1a3a 0%, #3a0a20 55%, #1b0410 100%);">
-            <span class="p-tag">Queen of Fruits</span>
+          <!-- visual gallery -->
+          <div class="p-gallery">
+            <div class="p-hero" style="--gradient:radial-gradient(circle at 35% 30%, #6e1a3a 0%, #3a0a20 55%, #1b0410 100%);">
+              <img id="hero-img" src="../images/products/mangosteen.png" alt="Mangosteen" loading="lazy" />
+              <span class="p-tag">Queen of Fruits</span>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb active" type="button" data-src="../images/products/mangosteen.png">
+                <img src="../images/products/mangosteen.png" alt="Mangosteen" loading="lazy" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/mangosteen_2.png">
+                <img src="../images/products/mangosteen_2.png" alt="Mangosteen — sliced" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/mangosteen_3.png">
+                <img src="../images/products/mangosteen_3.png" alt="Mangosteen — texture" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/mangosteen_4.png">
+                <img src="../images/products/mangosteen_4.png" alt="Mangosteen — lifestyle" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+            </div>
           </div>
 
           <!-- info -->
@@ -87,6 +104,21 @@
               Or order this on WhatsApp
             </a>
 
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>100% Freshness Guarantee</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Secure Checkout via WhatsApp</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Cold-chain Protected Delivery</span>
+              </div>
+            </div>
+
             <!-- spec table -->
             <div class="specs">
               <div class="row"><span class="k">Origin</span><span>Thailand &amp; Kerala</span></div>
@@ -103,19 +135,23 @@
         <!-- detail prose -->
         <div class="p-detail">
           <div class="detail-block">
-            <h2>About this fruit</h2>
+            <h2>What is a Mangosteen?</h2>
             <p>Often called the Queen of Fruits, mangosteen hides translucent, citrus-sweet segments inside a deep-purple shell. We air-fly ours from peak-season orchards in Thailand and Kerala so the rind is still supple and the flesh tastes the way it does at the source.</p>
           </div>
           <div class="detail-block">
-            <h2>How to eat it</h2>
+            <h2>What does it taste like?</h2>
+            <p>Sourced from Thailand &amp; Kerala at a peak sweetness of 18–20° Brix, this fruit features notes of Floral, Lychee-like, Citrus finish, Low acidity.</p>
+          </div>
+          <div class="detail-block">
+            <h2>How to eat Mangosteen?</h2>
             <p>Press the rind gently until it cracks, twist open, and lift out the white segments. Watch for the larger seed in the biggest segment.</p>
           </div>
           <div class="detail-block">
-            <h2>Storage &amp; ripening</h2>
+            <h2>How to store &amp; ripen?</h2>
             <p>Keep at room temperature for 3–4 days, or refrigerate up to a week. Don't freeze — it dulls the flavour.</p>
           </div>
           <div class="detail-block">
-            <h2>The House note</h2>
+            <h2>Why buy from House of Fruits?</h2>
             <p>The thickness of a mangosteen's rind is its passport — too thin and it has been sitting too long. Every lot we ship is opened and checked at our cold facility before it ever leaves for your door.</p>
           </div>
         </div>
@@ -124,32 +160,40 @@
         <section class="related">
           <h2>You may also like</h2>
           <div class="rel-grid">
-        <a class="rel-card" href="durian.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #ffd76a 0%, #c89515 55%, #6b4f0a 100%);"></div>
+        <a class="rel-card" href="soursop.html">
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #578a3f 0%, #294d1a 55%, #0f1c08 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/soursop.png" alt="Soursop (Graviola)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
-            <h3 class="rel-name">Durian (Frozen)</h3>
-            <span class="rel-price">₹999 <span style="color:var(--ink-2);font-weight:500;">/ 400g</span></span>
+            <h3 class="rel-name">Soursop (Graviola)</h3>
+            <span class="rel-price">₹1,499 <span style="color:var(--ink-2);font-weight:500;">/ per fruit</span></span>
           </div>
         </a>
-        <a class="rel-card" href="rambutan.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #e8324a 0%, #9b1224 60%, #4a0a14 100%);"></div>
+        <a class="rel-card" href="yellow_dragon.html">
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #e8c74a 0%, #c49d16 55%, #7a6109 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/yellow_dragon.png" alt="Yellow Dragon Fruit" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
-            <h3 class="rel-name">Rambutan</h3>
-            <span class="rel-price">₹299 <span style="color:var(--ink-2);font-weight:500;">/ 500g</span></span>
+            <h3 class="rel-name">Yellow Dragon Fruit</h3>
+            <span class="rel-price">₹899 <span style="color:var(--ink-2);font-weight:500;">/ per fruit</span></span>
           </div>
         </a>
-        <a class="rel-card" href="dragon.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #ff5a8c 0%, #c8266a 50%, #f3d8e0 100%);"></div>
+        <a class="rel-card" href="pomelo.html">
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #a4cf59 0%, #7da338 55%, #425918 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/pomelo.png" alt="Thai Pomelo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
-            <h3 class="rel-name">Red Dragon Fruit</h3>
-            <span class="rel-price">₹349 <span style="color:var(--ink-2);font-weight:500;">/ kg</span></span>
+            <h3 class="rel-name">Thai Pomelo</h3>
+            <span class="rel-price">₹599 <span style="color:var(--ink-2);font-weight:500;">/ per fruit</span></span>
           </div>
         </a>
-        <a class="rel-card" href="longan.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #f0c98a 0%, #b88a4a 55%, #5a3a1c 100%);"></div>
+        <a class="rel-card" href="star_fruit.html">
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #e6d353 0%, #baaa32 55%, #695f15 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/star_fruit.png" alt="Star Fruit (Carambola)" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
-            <h3 class="rel-name">Longan</h3>
-            <span class="rel-price">₹379 <span style="color:var(--ink-2);font-weight:500;">/ 500g</span></span>
+            <h3 class="rel-name">Star Fruit (Carambola)</h3>
+            <span class="rel-price">₹349 <span style="color:var(--ink-2);font-weight:500;">/ box (3 pcs)</span></span>
           </div>
         </a></div>
         </section>
@@ -189,10 +233,39 @@
       </div>
     </aside>
 
+    <!-- STICKY ADD TO CART BAR -->
+    <div class="sticky-bar" id="sticky-bar">
+      <div class="sticky-info">
+        <span class="sticky-name">Mangosteen</span>
+        <span class="sticky-price">₹499 / 500g</span>
+      </div>
+      <button class="btn btn-dark" id="sticky-add-btn" type="button" data-id="mangosteen">Add to Cart</button>
+    </div>
+
     <!-- SHARED MODULES -->
     <script src="../catalog.js"></script>
     <script src="../store.js"></script>
     <script>
+      // Gallery thumbnail switcher
+      (function () {
+        var hero = document.getElementById("hero-img");
+        var thumbs = document.querySelectorAll(".p-thumb");
+        thumbs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var src = btn.getAttribute("data-src");
+            if (src && hero) {
+              hero.style.opacity = "0";
+              setTimeout(function () {
+                hero.src = src;
+                hero.style.opacity = "1";
+              }, 180);
+              thumbs.forEach(function (t) { t.classList.remove("active"); });
+              btn.classList.add("active");
+            }
+          });
+        });
+      })();
+
       // quantity stepper + add-to-cart for this product
       (function () {
         var qty = 1;
@@ -203,10 +276,12 @@
         document.getElementById("q-dec").addEventListener("click", function () {
           if (qty > 1) { qty--; n.textContent = qty; }
         });
-        var addBtn = document.getElementById("add-btn");
-        addBtn.addEventListener("click", function () {
-          window.HOF_CART.add(addBtn.dataset.id, qty);
+
+        function addToCartFn() {
+          window.HOF_CART.add(document.getElementById("add-btn").dataset.id, qty);
           window.HOF_CART.open();
+          
+          var addBtn = document.getElementById("add-btn");
           var orig = addBtn.textContent;
           addBtn.textContent = "✓ Added";
           addBtn.classList.add("added");
@@ -214,7 +289,23 @@
             addBtn.textContent = orig;
             addBtn.classList.remove("added");
           }, 1600);
-        });
+        }
+
+        var addBtn = document.getElementById("add-btn");
+        if (addBtn) addBtn.addEventListener("click", addToCartFn);
+        
+        var stickyBtn = document.getElementById("sticky-add-btn");
+        if (stickyBtn) stickyBtn.addEventListener("click", addToCartFn);
+
+        // Observer for sticky bar
+        var observer = new IntersectionObserver(function(entries) {
+          if (entries[0].isIntersecting) {
+            document.getElementById("sticky-bar").classList.remove("visible");
+          } else {
+            document.getElementById("sticky-bar").classList.add("visible");
+          }
+        }, { threshold: 0 });
+        observer.observe(addBtn);
       })();
     </script>
   </body>

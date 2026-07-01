@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>House of Fruits - Design System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="product.css">
+  <style>
+    body { padding: 40px; background: #fafaf8; }
+    .ds-section { margin-bottom: 60px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .ds-title { font-family: var(--serif); font-size: 32px; margin-bottom: 24px; }
+    .color-swatch { width: 100px; height: 100px; border-radius: 8px; margin-bottom: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .swatch-grid { display: flex; gap: 24px; flex-wrap: wrap; }
+    .swatch-wrap { display: flex; flex-direction: column; align-items: center; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="ds-title" style="font-size: 48px; border-bottom: none;">House of Fruits <br><small style="font-family: var(--sans); font-size: 16px; color: var(--ink-2); letter-spacing: 0.1em; text-transform: uppercase;">Design System</small></h1>
+
+    <div class="ds-section">
+      <h2 class="ds-title">1. Color Palette</h2>
+      <div class="swatch-grid">
+        <div class="swatch-wrap"><div class="color-swatch" style="background: var(--dark);"></div>Dark (#0a100d)</div>
+        <div class="swatch-wrap"><div class="color-swatch" style="background: var(--gold);"></div>Gold (#e8a87c)</div>
+        <div class="swatch-wrap"><div class="color-swatch" style="background: var(--jungle);"></div>Jungle (#2d6a4f)</div>
+        <div class="swatch-wrap"><div class="color-swatch" style="background: var(--pink);"></div>Pink (#d4547a)</div>
+        <div class="swatch-wrap"><div class="color-swatch" style="background: var(--bg); border: 1px solid var(--border);"></div>Background</div>
+      </div>
+    </div>
+
+    <div class="ds-section">
+      <h2 class="ds-title">2. Typography</h2>
+      <h1 class="p-title" style="margin:0;">Heading 1 (Fraunces)</h1>
+      <h2 style="font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 28px;">Heading 2 Italic (Fraunces)</h2>
+      <p style="font-family: var(--sans); font-size: 16px; color: var(--ink-2);">Body Text (Plus Jakarta Sans). India's house of imported & premium fruit. Air-flown weekly, cold-chain protected.</p>
+      <span class="eyebrow">Eyebrow / Uppercase</span>
+    </div>
+
+    <div class="ds-section">
+      <h2 class="ds-title">3. Buttons & UI</h2>
+      <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+        <button class="btn btn-dark">Primary Button</button>
+        <button class="btn btn-dark added">✓ Added State</button>
+      </div>
+      <a class="wa-link" href="#" style="display: inline-flex;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.4L2 22l4.7-1.5A11 11 0 1 0 20.5 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.9.9-2.7-.2-.3A8 8 0 1 1 12 20z"/></svg>
+        WhatsApp Action Link
+      </a>
+    </div>
+
+    <div class="ds-section">
+      <h2 class="ds-title">4. Trust Badges</h2>
+      <div class="trust-badges" style="max-width: 400px; background: #fff; padding: 24px; border: 1px solid var(--border); border-radius: 8px;">
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>100% Freshness Guarantee</span>
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Cold-chain Protected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

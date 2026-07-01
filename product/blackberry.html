@@ -17,7 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../product.css" />
-    <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Product","name":"Blackberries","description":"Big, glossy and juicy, our blackberries carry a deep, almost wine-like flavour. Delicate to ship, so they travel chilled and cushioned from Mexico and the USA.","category":"Berries & Stone Fruit","brand":{"@type":"Brand","name":"House of Fruits"},"offers":{"@type":"Offer","priceCurrency":"INR","price":499,"availability":"https://schema.org/InStock","areaServed":"IN"}}</script>
+    <script type="application/ld+json">[{"@context":"https://schema.org/","@type":"Product","name":"Blackberries","description":"Big, glossy and juicy, our blackberries carry a deep, almost wine-like flavour. Delicate to ship, so they travel chilled and cushioned from Mexico and the USA.","category":"Berries & Stone Fruit","brand":{"@type":"Brand","name":"House of Fruits"},"offers":{"@type":"Offer","priceCurrency":"INR","price":499,"availability":"https://schema.org/InStock","areaServed":"IN"}}, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Blackberries taste like?","acceptedAnswer":{"@type":"Answer","text":"Our Mexico & USA Blackberries has a Brix sweetness of 10–12° Brix. Tasting notes include: Wine-like, Tart-sweet, Deep, Juicy."}},{"@type":"Question","name":"How to eat Blackberries?","acceptedAnswer":{"@type":"Answer","text":"Eat fresh, or warm gently with a little sugar for an instant compote over ice cream."}},{"@type":"Question","name":"How to store Blackberries?","acceptedAnswer":{"@type":"Answer","text":"Highly perishable — refrigerate immediately and eat within 3–4 days. Rinse just before serving."}}]}]</script>
   </head>
   <body>
     <!-- NAV -->
@@ -57,9 +57,26 @@
         </nav>
 
         <div class="p-wrap">
-          <!-- visual -->
-          <div class="p-visual" style="--gradient:radial-gradient(circle at 30% 30%, #4a2a5e 0%, #2a142e 55%, #120818 100%);">
-            <span class="p-tag">Tart-Sweet</span>
+          <!-- visual gallery -->
+          <div class="p-gallery">
+            <div class="p-hero" style="--gradient:radial-gradient(circle at 30% 30%, #4a2a5e 0%, #2a142e 55%, #120818 100%);">
+              <img id="hero-img" src="../images/products/blackberry.png" alt="Blackberries" loading="lazy" />
+              <span class="p-tag">Tart-Sweet</span>
+            </div>
+            <div class="p-thumbs">
+              <button class="p-thumb active" type="button" data-src="../images/products/blackberry.png">
+                <img src="../images/products/blackberry.png" alt="Blackberries" loading="lazy" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/blackberry_2.png">
+                <img src="../images/products/blackberry_2.png" alt="Blackberries — sliced" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/blackberry_3.png">
+                <img src="../images/products/blackberry_3.png" alt="Blackberries — texture" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+              <button class="p-thumb" type="button" data-src="../images/products/blackberry_4.png">
+                <img src="../images/products/blackberry_4.png" alt="Blackberries — lifestyle" loading="lazy" onerror="this.parentElement.style.display='none'" />
+              </button>
+            </div>
           </div>
 
           <!-- info -->
@@ -87,6 +104,21 @@
               Or order this on WhatsApp
             </a>
 
+            <div class="trust-badges">
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>100% Freshness Guarantee</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Secure Checkout via WhatsApp</span>
+              </div>
+              <div class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Cold-chain Protected Delivery</span>
+              </div>
+            </div>
+
             <!-- spec table -->
             <div class="specs">
               <div class="row"><span class="k">Origin</span><span>Mexico &amp; USA</span></div>
@@ -103,19 +135,23 @@
         <!-- detail prose -->
         <div class="p-detail">
           <div class="detail-block">
-            <h2>About this fruit</h2>
+            <h2>What is a Blackberries?</h2>
             <p>Big, glossy and juicy, our blackberries carry a deep, almost wine-like flavour. Delicate to ship, so they travel chilled and cushioned from Mexico and the USA.</p>
           </div>
           <div class="detail-block">
-            <h2>How to eat it</h2>
+            <h2>What does it taste like?</h2>
+            <p>Sourced from Mexico &amp; USA at a peak sweetness of 10–12° Brix, this fruit features notes of Wine-like, Tart-sweet, Deep, Juicy.</p>
+          </div>
+          <div class="detail-block">
+            <h2>How to eat Blackberries?</h2>
             <p>Eat fresh, or warm gently with a little sugar for an instant compote over ice cream.</p>
           </div>
           <div class="detail-block">
-            <h2>Storage &amp; ripening</h2>
+            <h2>How to store &amp; ripen?</h2>
             <p>Highly perishable — refrigerate immediately and eat within 3–4 days. Rinse just before serving.</p>
           </div>
           <div class="detail-block">
-            <h2>The House note</h2>
+            <h2>Why buy from House of Fruits?</h2>
             <p>Blackberries don't ripen after picking, so timing is everything. We only ship lots picked fully black and glossy — never the red-shouldered under-ripe ones.</p>
           </div>
         </div>
@@ -125,28 +161,36 @@
           <h2>You may also like</h2>
           <div class="rel-grid">
         <a class="rel-card" href="blueberry.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #5a6ad9 0%, #2a2e8a 55%, #12143a 100%);"></div>
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #5a6ad9 0%, #2a2e8a 55%, #12143a 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/blueberry.png" alt="Blueberries" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
             <h3 class="rel-name">Blueberries</h3>
             <span class="rel-price">₹549 <span style="color:var(--ink-2);font-weight:500;">/ 125g</span></span>
           </div>
         </a>
         <a class="rel-card" href="raspberry.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #e8466a 0%, #a8203a 55%, #5e0e1c 100%);"></div>
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #e8466a 0%, #a8203a 55%, #5e0e1c 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/raspberry.png" alt="Raspberries" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
             <h3 class="rel-name">Raspberries</h3>
             <span class="rel-price">₹599 <span style="color:var(--ink-2);font-weight:500;">/ 125g</span></span>
           </div>
         </a>
         <a class="rel-card" href="strawberry.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #ff5a6a 0%, #c8263a 55%, #6e0e18 100%);"></div>
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #ff5a6a 0%, #c8263a 55%, #6e0e18 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/strawberry.png" alt="Strawberries" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
             <h3 class="rel-name">Strawberries</h3>
             <span class="rel-price">₹299 <span style="color:var(--ink-2);font-weight:500;">/ 250g</span></span>
           </div>
         </a>
         <a class="rel-card" href="cherry.html">
-          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #c8203a 0%, #7e0e20 55%, #3a0410 100%);"></div>
+          <div class="rel-visual" style="--gradient:radial-gradient(circle at 30% 30%, #c8203a 0%, #7e0e20 55%, #3a0410 100%); position: relative; overflow: hidden;">
+            <img class="card-photo" src="../images/products/cherry.png" alt="Cherries" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" loading="lazy" onerror="this.style.display='none'" />
+          </div>
           <div class="rel-body">
             <h3 class="rel-name">Cherries</h3>
             <span class="rel-price">₹899 <span style="color:var(--ink-2);font-weight:500;">/ 500g</span></span>
@@ -189,10 +233,39 @@
       </div>
     </aside>
 
+    <!-- STICKY ADD TO CART BAR -->
+    <div class="sticky-bar" id="sticky-bar">
+      <div class="sticky-info">
+        <span class="sticky-name">Blackberries</span>
+        <span class="sticky-price">₹499 / 125g</span>
+      </div>
+      <button class="btn btn-dark" id="sticky-add-btn" type="button" data-id="blackberry">Add to Cart</button>
+    </div>
+
     <!-- SHARED MODULES -->
     <script src="../catalog.js"></script>
     <script src="../store.js"></script>
     <script>
+      // Gallery thumbnail switcher
+      (function () {
+        var hero = document.getElementById("hero-img");
+        var thumbs = document.querySelectorAll(".p-thumb");
+        thumbs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var src = btn.getAttribute("data-src");
+            if (src && hero) {
+              hero.style.opacity = "0";
+              setTimeout(function () {
+                hero.src = src;
+                hero.style.opacity = "1";
+              }, 180);
+              thumbs.forEach(function (t) { t.classList.remove("active"); });
+              btn.classList.add("active");
+            }
+          });
+        });
+      })();
+
       // quantity stepper + add-to-cart for this product
       (function () {
         var qty = 1;
@@ -203,10 +276,12 @@
         document.getElementById("q-dec").addEventListener("click", function () {
           if (qty > 1) { qty--; n.textContent = qty; }
         });
-        var addBtn = document.getElementById("add-btn");
-        addBtn.addEventListener("click", function () {
-          window.HOF_CART.add(addBtn.dataset.id, qty);
+
+        function addToCartFn() {
+          window.HOF_CART.add(document.getElementById("add-btn").dataset.id, qty);
           window.HOF_CART.open();
+          
+          var addBtn = document.getElementById("add-btn");
           var orig = addBtn.textContent;
           addBtn.textContent = "✓ Added";
           addBtn.classList.add("added");
@@ -214,7 +289,23 @@
             addBtn.textContent = orig;
             addBtn.classList.remove("added");
           }, 1600);
-        });
+        }
+
+        var addBtn = document.getElementById("add-btn");
+        if (addBtn) addBtn.addEventListener("click", addToCartFn);
+        
+        var stickyBtn = document.getElementById("sticky-add-btn");
+        if (stickyBtn) stickyBtn.addEventListener("click", addToCartFn);
+
+        // Observer for sticky bar
+        var observer = new IntersectionObserver(function(entries) {
+          if (entries[0].isIntersecting) {
+            document.getElementById("sticky-bar").classList.remove("visible");
+          } else {
+            document.getElementById("sticky-bar").classList.add("visible");
+          }
+        }, { threshold: 0 });
+        observer.observe(addBtn);
       })();
     </script>
   </body>
